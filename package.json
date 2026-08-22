@@ -1,0 +1,13 @@
+{
+  "name": "env-redactor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Redact secret-looking values in env and JSON dumps before sharing.",
+  "author": "bnesterovich",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --test --experimental-strip-types tests/"
+  }
+}
