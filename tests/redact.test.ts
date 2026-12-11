@@ -70,6 +70,11 @@ test("redactJson walks nested objects", () => {
   assert.equal(inner.token, "[REDACTED]");
 });
 
+test("redactJson keeps array order and plain entries", () => {
+  const out = redactJson({ list: ["first", "second", "third"] }, defaultOptions()) as Record<string, unknown>;
+  assert.deepEqual(out.list, ["first", "second", "third"]);
+});
+
 test("redactJsonText returns pretty printed json", () => {
   const out = redactJsonText('{"secret":"abcdef12345"}', defaultOptions());
   assert.match(out, /\n  "secret": "\[REDACTED\]"/);
